@@ -1,0 +1,31 @@
+[project]
+name = "ytmusic-mcp"
+version = "0.1.0"
+description = "Local MCP server for YouTube Music: library, playlists and playback in a Chrome tab"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Alan Kalbermatter" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "fastmcp>=4.2.11",
+    "requests>=2.34.2",
+    "starlette>=1.11.2",
+    "uvicorn>=0.58.0",
+    "ytmusicapi>=1.12.5",
+]
+
+[project.scripts]
+ytmusic-mcp = "ytmusic_mcp.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.14,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]
